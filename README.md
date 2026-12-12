@@ -90,6 +90,8 @@ Paired McNemar tests and confusion matrices: `results/analysis/tables.md` and `a
 **Paper:** *Give the Model the Overlap, Not the Dates: Tool Evidence for Checking Time-Qualified Claims with Small
 Local Models* — [`paper/main.pdf`](paper/main.pdf).
 
+![Accuracy of each verification policy](results/analysis/fig_agent_accuracy.png)
+
 ## Requirements
 
 - Python 3.9 or later
