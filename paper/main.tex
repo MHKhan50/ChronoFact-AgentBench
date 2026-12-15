@@ -186,7 +186,16 @@ but on only 18 of the 50 partly overlapping claims; it called 28 of them correct
 \code{llama3.1:8b} 88.7\% under strict scoring and 100\% leniently; its 17 strict errors were again misnamed final
 actions with the right label. Against the dates-only condition the flags gained 86 rows and lost none for
 \code{qwen2.5:3b}, and 88 rows and lost none for \code{llama3.1:8b} ($p<10^{-25}$ for both). Per-precision accuracy is not reported as a separate finding, because in TimeStress all partly overlapping claims have year precision, so
-precision and label cannot be separated.
+precision and label cannot be separated. Figure~\ref{fig:confusion} shows where each condition's errors go: from memory and with dates only, the
+partly overlapping claims are called \emph{correct} or \emph{incorrect}; with the flags the matrices become diagonal.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_confusion.pdf}
+  \caption{Gold label (rows) against predicted label (columns) for each model and condition, strict scoring, 150
+  claims. ``None'': no valid final answer, mostly a misnamed final action; Table~\ref{tab:main} also gives the lenient score. Diagonal cells in bold.}
+  \label{fig:confusion}
+\end{figure}
 
 \paragraph{Writing the comparison in code does not help.} When the agents had to express the comparison as a Python
 expression, \code{qwen2.5:3b} produced no expression that ran and \code{llama3.1:8b} only 6 (Table~\ref{tab:main}).
@@ -195,7 +204,15 @@ literals with leading zeros, undefined names and expressions that returned no la
 \code{llama3.1:8b} produced running code on 110 claims (105 of them after the repair), but the label was right on only
 47; it called 48 claims correct, including 18 of the 50 partly overlapping and 9 of the 50 outside the period. Its
 expressions ran but encoded the wrong interval logic, for example treating any overlap as \emph{correct} or labelling
-containment as \emph{transitional}. \code{qwen2.5:3b} still failed on 144 claims.
+containment as \emph{transitional}. \code{qwen2.5:3b} still failed on 144 claims. Figure~\ref{fig:code} summarises the four code conditions.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig_code.pdf}
+  \caption{Code-writing conditions, 150 claims each: expressions that ran and gave the right label, ran with a
+  wrong label, or never ran.}
+  \label{fig:code}
+\end{figure}
 Delegating the comparison to model-written code therefore moves the error from arithmetic to logic; the code has to be
 written by the tool's author, not by the model.
 
