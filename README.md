@@ -1,6 +1,7 @@
 # ChronoFact-AgentBench
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24356041.svg)](https://doi.org/10.5281/zenodo.24356041)
+[![tests](https://github.com/MHKhan50/ChronoFact-AgentBench/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/ChronoFact-AgentBench/actions/workflows/tests.yml)
 
 **Tool-Augmented Temporal Verification of Time-Qualified Knowledge Claims**
 
