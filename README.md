@@ -192,6 +192,14 @@ ChronoFact-AgentBench/
 
 See `DATA_LICENSE.md`, `docs/METHODOLOGY.md`, `docs/EXPERIMENT_PROTOCOL.md`, `docs/DATA_DICTIONARY.md`, `docs/LIMITATIONS_ETHICS.md`, and `docs/REFERENCES.md` before writing a paper or public article.
 
+## Limitations
+
+- The agent sample has 150 claims from 82 facts, so intervals are wide (about ±12 points for the memory and dates conditions).
+- Two small models were tested, once each, at temperature 0, with one prompt per condition; larger models, other prompts or a chain-of-thought step may compare dates better.
+- All transitional claims have year precision, so partial overlap was only tested at that precision.
+- The labels are TimeStress's interval labels, derived from Wikidata validity periods; they do not check whether the underlying historical fact is true.
+- The lenient score accepts a label only when it was given after both tool calls; a different parser could recover more or fewer answers.
+
 ## How to cite
 
 ```bibtex
