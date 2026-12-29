@@ -93,6 +93,18 @@ Local Models* — [`paper/main.pdf`](paper/main.pdf).
 
 ![Accuracy of each verification policy](results/analysis/fig_agent_accuracy.png)
 
+*Accuracy of each policy for both models.*
+
+![Confusion matrices for each model and condition](paper/figures/fig_confusion.png)
+
+*Where the errors go: from memory, and with date spans only, both models call most claims "incorrect"; with overlap
+flags the predictions fall on the diagonal.*
+
+![Outcome of asking the model to write the comparison as code](paper/figures/fig_code.png)
+
+*Asked to write the date comparison as code, the models rarely produce code that runs; one repair round helps
+`llama3.1:8b`, but its interval logic is right on only 47 of 150 claims.*
+
 ## Requirements
 
 - Python 3.9 or later
